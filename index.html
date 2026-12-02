@@ -1021,7 +1021,7 @@ function contractDialog(id){
 /* ---------- shell ---------- */
 function render(){
   const items=allItems(), t=UI.tab;
-  const tabs=[['month','أقساط الشهر'],['regular','المنتظمة'],['irregular','غير المنتظمة'],['cheques','الشيكات'],['transfers','التحويلات'],['range','إجمالي فترة'],['overview','لوحة السيولة'],['schedule','جدول الاستحقاقات'],['calendar','التقويم'],['contracts','العقود والمديونية'],['data','البيانات']];
+  const tabs=[['month','أقساط الشهر'],['regular','المنتظمة'],['irregular','غير المنتظمة'],['cheques','الشيكات'],['transfers','التحويلات'],['range','إجمالي فترة'],['overview','لوحة السيولة'],['schedule','جدول الاستحقاقات'],['calendar','التقويم'],['contracts','العقود والمديونية']];
   const saveUI='<span class="savestate'+(CLOUD.st==='error'?' dirty':'')+'" id="savest">'+SAVETXT[CLOUD.st]+'</span><button class="btn sm ghost" data-act="logout">خروج</button>';
   const body={month:vMonth,regular:vRegular,irregular:vIrregular,cheques:vCheques,transfers:vTransfers,range:vRange,overview:vOverview,schedule:vSchedule,calendar:vCalendar,contracts:vContracts,data:vData}[t](items);
   $('#root').innerHTML='<header class="bar"><div class="bar-in"><div class="bar-top"><div class="brand"><i>GE</i><b>GOLD ERA</b><span>نظام الأقساط</span></div><span class="small muted">'+dowOf(TODAY)+' '+dateAr(TODAY)+'</span>'
@@ -1031,7 +1031,7 @@ function render(){
   if(t==='schedule') fillSchedule(items);
   if(t==='cheques') fillCheques(items);
 }
-function route(){const h=location.hash.slice(1);UI.tab=['month','regular','irregular','cheques','transfers','range','overview','schedule','calendar','contracts','data'].includes(h)?h:'month';UI.anim=true;render();}
+function route(){const h=location.hash.slice(1);UI.tab=['month','regular','irregular','cheques','transfers','range','overview','schedule','calendar','contracts'].includes(h)?h:'month';UI.anim=true;render();}
 function csv(){
   const rows=[['التاريخ','الجهة','البيان','صاحب الالتزام','رقم الحساب','المبلغ','حساب السداد','الحالة','تاريخ السداد','المرجع']];
   for(const x of filtered(allItems())){const p=S.pay[x.id]||{};rows.push([x.d,x.c.payee,x.c.purpose,x.c.party,x.c.acct,x.a,FROM[x.c.payFrom||''],STAT[x.st],p.d||'',p.ref||x.ref]);}
